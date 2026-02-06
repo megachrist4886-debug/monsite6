@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -28,25 +28,32 @@
         header {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: var(--white);
-            padding: 4rem 1rem 6rem 1rem; /* Ajusté pour laisser de la place au clip-path */
+            padding: 4rem 1rem 6rem 1rem;
             text-align: center;
             clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
-            margin-bottom: 2rem;
-        }
-
-        /* Style ajouté pour la photo de profil */
-        .profile-pic {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            border: 5px solid var(--white);
-            object-fit: cover;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
         }
 
         header h1 { font-size: 3.5rem; margin-bottom: 1rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.3); }
         header p { font-size: 1.4rem; font-weight: 300; max-width: 700px; margin: 0 auto; }
+
+        /* --- PHOTO DE PROFIL --- */
+        .profile-container {
+            text-align: center;
+            margin-top: -80px; /* Fait remonter la photo sur le header */
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%; /* Rend la photo ronde */
+            object-fit: cover;
+            border: 5px solid var(--white);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            background-color: #ccc; /* Couleur de fond si l'image ne charge pas */
+        }
 
         main { max-width: 1100px; margin: 0 auto; padding: 2rem; }
 
@@ -64,7 +71,7 @@
         }
         h2::after { content: ""; flex: 1; height: 2px; background: var(--accent); }
 
-        /* --- ARGUMENTATION DES OBJECTIFS --- */
+        /* --- CARTES ET GRILLES --- */
         .objective-box {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -82,21 +89,17 @@
         .card:hover { transform: translateY(-10px); border-bottom-color: var(--primary); box-shadow: 0 15px 40px rgba(30, 144, 255, 0.2); }
         .card h3 { color: var(--primary); margin-bottom: 1rem; font-size: 1.5rem; }
 
-        /* --- PASSION TEXTE --- */
         .passion-content {
             background: var(--secondary);
             color: var(--white);
             padding: 3rem;
             border-radius: 30px;
             display: flex;
-            align-items: center;
-            gap: 2rem;
-            flex-wrap: wrap;
+            flex-direction: column;
+            gap: 1rem;
         }
-        .passion-text { flex: 2; min-width: 300px; }
         .passion-text blockquote { font-style: italic; border-left: 4px solid var(--primary); padding-left: 20px; margin: 1rem 0; font-size: 1.2rem; }
 
-        /* --- CERTIFICATIONS INTERACTIVES --- */
         .cert-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -126,18 +129,20 @@
         /* --- RESPONSIVE --- */
         @media (max-width: 768px) {
             header h1 { font-size: 2.5rem; }
-            .passion-content { padding: 1.5rem; }
-            .profile-pic { width: 120px; height: 120px; }
+            .profile-img { width: 140px; height: 140px; }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <img src="https://via.placeholder.com/150" alt="Test" class="profile-pic">
         <h1>Badou Christ Yohann</h1>
         <p>Architecte du numérique & Entrepreneur engagé pour l'émergence africaine</p>
     </header>
+
+    <div class="profile-container">
+        <img src="photo.jpeg" alt="Badou Christ Yohann" class="profile-img">
+    </div>
 
     <main>
         <section id="objectifs">
@@ -145,15 +150,15 @@
             <div class="objective-box">
                 <div class="card">
                     <h3>Souveraineté Numérique</h3>
-                    <p>Mon objectif principal est de concevoir des solutions logicielles adaptées aux réalités locales. Je crois fermement que le développement de mon pays passe par une indépendance technologique totale.</p>
+                    <p>Concevoir des solutions logicielles adaptées aux réalités locales pour une indépendance technologique totale.</p>
                 </div>
                 <div class="card">
                     <h3>Leadership Entrepreneurial</h3>
-                    <p>Je ne veux pas seulement être développeur, mais un créateur d'emplois. Mon ambition est de bâtir une entreprise qui propulsera les jeunes talents africains sur la scène mondiale.</p>
+                    <p>Bâtir une entreprise qui propulsera les jeunes talents africains sur la scène mondiale.</p>
                 </div>
                 <div class="card">
                     <h3>Innovation Inclusive</h3>
-                    <p>Utiliser l'IA et le Cloud pour simplifier l'accès à l'éducation et à la santé. Chaque ligne de code que j'écris doit avoir un impact social positif.</p>
+                    <p>Utiliser l'IA et le Cloud pour simplifier l'accès à l'éducation et à la santé.</p>
                 </div>
             </div>
         </section>
@@ -162,7 +167,7 @@
             <h2>Ma Passion : Créer de rien</h2>
             <div class="passion-content">
                 <div class="passion-text">
-                    <p>Pour moi, coder n'est pas qu'un travail, c'est un art. Ma passion réside dans la transformation d'une simple idée abstraite en un outil fonctionnel qui change la vie des gens.</p>
+                    <p>Pour moi, coder n'est pas qu'un travil, c'est un art. Ma passion réside dans la transformation d'une simple idée abstraire en un outils fonctionnel qui change la vie des gens</p>
                     <blockquote>"Le code est le langage avec lequel je construis l'avenir."</blockquote>
                     <p>Je suis fasciné par la vitesse à laquelle la technologie évolue et je consacre chaque jour à maîtriser de nouveaux outils pour rester à la pointe de l'innovation.</p>
                 </div>
@@ -171,22 +176,23 @@
 
         <section id="certifs">
             <h2>Expertise Certifiée</h2>
-            <p style="margin-bottom: 20px;">Maîtrise de l'écosystème Google Cloud (Promo 2025) :</p>
-            <div class="cert-grid">
+             <p style="margin-bottom: 20px;">Maîtrise de l'écosystème Google Cloud (Promo 2025) :</p>
+          <div class="cert-grid">
                 <a href="https://coursera.org/verify/BV1X90OUWTCO" target="_blank" class="cert-card">Google Docs</a>
                 <a href="https://coursera.org/verify/UDAZW0N4NI11" target="_blank" class="cert-card">Google Drive</a>
                 <a href="https://coursera.org/verify/LPJ3V0AB385D" target="_blank" class="cert-card">Google Sheets</a>
                 <a href="https://coursera.org/verify/7TCN77J120ΡΗ" target="_blank" class="cert-card">Google Slides</a>
-            </div>
+            </div>   
         </section>
     </main>
 
     <footer>
-        <p>Prêt pour la prochaine révolution numérique.</p>
+       <p>Prêt pour la prochaine révolution numérique.</p>   
         <p>&copy; 2026 Badou Christ Yohann - Tous droits réservés</p>
     </footer>
 
-    <script>
+     <script>
+        // Interaction : Apparition au défilement (Scroll Reveal)
         const sections = document.querySelectorAll('section');
         const observerOptions = { threshold: 0.2 };
 
@@ -201,4 +207,4 @@
         sections.forEach(section => observer.observe(section));
     </script>
 </body>
-</html>
+</html>  
